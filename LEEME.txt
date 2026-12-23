@@ -1,0 +1,7 @@
+PLANETA DINO · CÓMO PUBLICAR
+1. Haz una copia de respaldo de tu index.html actual.
+2. Sube index.html y las carpetas css, js y assets a la raíz del sitio, combinándolas con las que ya existen.
+   No borres tus archivos: css/site.css, js/app.js, cuenta.html, lectoescritura.html, idiomas.html y audio/demo-ingles.json se siguen usando.
+3. Abre la página, prueba un juego, un cuento y "Restaurar" antes de anunciarla.
+
+El avance se guarda en el navegador con claves que empiezan por "planetadino-".

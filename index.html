@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Planeta Dino | Aprender jugando con Nat y Dino</title>
+<meta name="claude:search" content="Portal infantil Planeta Dino en español: cuentos ilustrados de Nat y Dino, juegos de lectura, inglés, conteo, sombras, memorice, alimentación y colorear. Niñas y niños tocan, escuchan y ganan estrellas.">
+<meta name="description" content="Planeta Dino: material didáctico, cuentos de Nat y Dino, idiomas y alimentación saludable para niñas y niños de 4 a 7 años. Juega gratis y gana estrellitas.">
+<meta name="theme-color" content="#fff9ee">
+<style>@layer sitio;@import url("css/site.css") layer(sitio);</style>
+<link rel="stylesheet" href="css/portal.css?v=2">
+</head>
+<body>
+<header class="top">
+ <div class="w bar" id="nav">
+  <a class="logo" href="#inicio"><i>🦕</i><span>Planeta <em>Dino</em></span></a>
+  <nav class="links" onclick="document.getElementById('nav').classList.remove('open')"><a href="#categorias">Categorías</a><a href="#aventuras">Cuentos</a><a href="#demos">Juegos</a><a href="#nat-y-dino">Nat y Dino</a><a href="#planes" hidden>Precios</a><a href="#preguntas">Preguntas</a></nav>
+  <a class="enter" id="accountLink" hidden href="cuenta.html">Ingresar</a>
+  <a class="btn" href="#planes" hidden>Ver suscripciones</a>
+  <button class="burger" aria-label="Abrir menú" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
+ </div>
+</header>
+<main>
+<section class="banner" id="inicio">
+ <div class="w">
+  <img src="assets/banner-nat-y-dino.jpg?v=2" alt="¡Lee, juega y aprende! Cuentos interactivos y material didáctico para preescolares. Dino, un dinosaurio naranjo, junto a Nat, un niño con chaqueta amarilla." width="1344" height="756" fetchpriority="high">
+  <div class="intro">
+   <div><h1>Pequeños pasos. Grandes descubrimientos.</h1><p>Cuentos, juegos y material didáctico para niñas y niños de 4 a 7 años. Juega aquí mismo, sin registrarte.</p></div>
+   <div class="acts"><a class="btn" href="#demos">Jugar ahora</a><a class="btn secondary" href="#aventuras">Leer un cuento</a></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec cats" id="categorias">
+ <div class="w">
+  <h2>¿Qué quieres aprender hoy?</h2>
+  <div class="catgrid">
+   <article class="cat" style="--c:#2160b8;--b:#d8e8ff"><figure><b>A E I<br>1 2 3</b></figure><div><h3>Material didáctico</h3><p>Vocales, sílabas, primeras palabras, números y atención.</p><small>Lectoescritura disponible · Matemáticas en preparación</small><button class="btn go" data-goto="lectura">Probar a leer</button><a class="more" href="lectoescritura.html">Conocer LumiPlay</a></div></article>
+   <article class="cat" style="--c:#b84f06;--b:#ffe3c4"><figure><img src="assets/portal/pat-3.jpg" alt="Nat y Dino miran un cóndor en la Patagonia" loading="lazy"></figure><div><h3>Las aventuras de Nat y Dino</h3><p>Cuentos por Chile para descubrir animales, plantas y emociones.</p><small>4 cuentos ilustrados con actividades</small><a class="btn go" href="#aventuras">Ver los cuentos</a></div></article>
+   <article class="cat" style="--c:#6f35a5;--b:#eadcfb"><figure><b>Hello!<br>¡Hola!</b></figure><div><h3>Aprende idiomas</h3><p>Primeras palabras en inglés para escuchar, repetir y jugar.</p><small>LumiPlay Inglés inicial disponible</small><button class="btn go" data-goto="ingles">Probar inglés</button><a class="more" href="idiomas.html">Conocer LumiPlay Inglés</a></div></article>
+   <article class="cat" style="--c:#1d7036;--b:#fff"><figure class="fit"><img src="assets/portal/tomate.jpg" alt="Planta de tomates" loading="lazy"></figure><div><h3>Alimentación saludable</h3><p>Conocer los alimentos y saber cuáles son para todos los días.</p><small>En preparación · prueba un avance</small><button class="btn go" data-goto="comida">Ordenar la despensa</button><a class="more" href="#planta" data-goto="planta">Ver crecer una planta</a></div></article>
+  </div>
+ </div>
+</section>
+
+<section class="sec books" id="aventuras">
+ <div class="w"><h2>Las aventuras de Nat y Dino</h2><p class="lead">Abre un libro, escucha la historia y responde las preguntas. Cada respuesta correcta suma una estrella.</p><div class="shelf" id="shelf"></div></div>
+</section>
+
+<section class="sec play" id="demos">
+ <div class="w">
+  <h2>Zona de juegos</h2>
+  <div class="prog"><span>⭐ <b id="pStars">0</b> estrellas</span><span>🏅 <b id="pMedals">0</b> medallas</span><small>El avance se guarda solo en este navegador.</small><button class="btn secondary" data-reset>↺ Restaurar</button></div>
+  <div class="tiles" id="tiles"></div>
+  <div class="game" id="game">
+   <div class="ghead"><h3 id="gTitle"></h3><span id="gStars"></span></div>
+   <div id="gOwn"><div class="dino"><img src="assets/portal/dino.jpg" alt="Dino" width="360" height="360"><p id="gMsg" role="status"></p><button class="say" id="gSay" aria-label="Escuchar a Dino">🔊</button></div><div id="gStage"></div></div>
+   <div id="pLectura" hidden style="margin-top:16px">
+  <div class="p-demo" aria-label="Demo interactiva de LumiPlay">
+   <div class="p-demo-top">
+    <div class="p-demo-tabs" role="tablist">
+     <button type="button" class="p-dbtn p-dtab on" data-d="vocales"><span>🌈</span> Vocales</button>
+     <button type="button" class="p-dbtn p-dtab" data-d="silabas"><span>🧩</span> Sílabas</button>
+     <button type="button" class="p-dbtn p-dtab" data-d="palabras"><span>📖</span> Palabras</button>
+     <button type="button" class="p-dbtn p-dtab" data-d="juego"><span>🎮</span> Juego</button>
+    </div>
+    <div class="p-dpill" id="dStars">⭐ <b>0</b> estrellas</div>
+   </div>
+   <div class="p-dino-row">
+    <svg class="p-ddino" viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="109" rx="34" ry="7" fill="rgba(30,42,94,.16)"/><g class="p-ddino-b"><path d="M35 78 C16 80 10 66 15 56 C21 64 28 65 39 64 Z" fill="#34C77B" stroke="#1E2A5E" stroke-width="3.5" stroke-linejoin="round"/><path d="M40 33 L31 28 L38 22 Z M36 47 L26 44 L34 37 Z M34 61 L24 60 L32 52 Z" fill="#FFC93C" stroke="#1E2A5E" stroke-width="2.8" stroke-linejoin="round"/><rect x="40" y="90" width="16" height="17" rx="8" fill="#22A863" stroke="#1E2A5E" stroke-width="3.5"/><path d="M36 68 C36 44 45 20 69 20 C88 20 98 31 98 44 C98 54 90 59 80 60 C84 69 85 84 79 95 C73 103 42 103 38 92 C35 84 36 76 36 68 Z" fill="#34C77B" stroke="#1E2A5E" stroke-width="3.5" stroke-linejoin="round"/><path d="M62 63 C74 63 80 73 79 86 C78 96 68 99 58 98 C53 92 54 67 62 63 Z" fill="#FFE680"/><path d="M48 56 Q66 64 81 58 L74 68 Q62 66 51 64 Z" fill="#F2584B" stroke="#1E2A5E" stroke-width="2.6" stroke-linejoin="round"/><rect x="64" y="90" width="17" height="17" rx="8" fill="#34C77B" stroke="#1E2A5E" stroke-width="3.5"/><ellipse cx="77" cy="46" rx="5.5" ry="3.5" fill="#FF8FAB" opacity=".85"/><circle cx="69" cy="36" r="6.8" fill="#fff" stroke="#1E2A5E" stroke-width="2.6"/><circle cx="71" cy="36" r="3.6" fill="#1E2A5E"/><circle cx="72.5" cy="34.2" r="1.4" fill="#fff"/><circle cx="89" cy="36" r="2" fill="#1E2A5E"/><path d="M78 49 Q86 55 94 47" fill="none" stroke="#1E2A5E" stroke-width="3" stroke-linecap="round"/></g></svg>
+    <div class="p-dbubble"><b>🦕 Dino</b><p id="dMsg">¡Hola! Toca la tarjeta para escuchar cada vocal.</p></div>
+   </div>
+   <div class="p-dstage" id="dStage"></div>
+   <div class="p-demo-foot">
+    <p>👀 Esto es solo una probadita. <b>LumiPlay Aprende a leer completo</b> trae 27 letras, 161 sílabas, 180 palabras, escritura con el dedo, 6 juegos, 12 cuentos, medallas y panel para padres.</p>
+    <a class="btn" href="lectoescritura.html">Conocer LumiPlay completo →</a>
+    <small class="p-demo-save">💾 El avance de esta demo se guarda solo en este dispositivo. <button type="button" class="p-linkbtn" data-a="reset">Reiniciar demo</button></small>
+   </div>
+  </div>
+   </div>
+   <div id="pIngles" hidden style="margin-top:16px">
+  <div class="p-edemo" aria-label="Demo interactiva de LumiPlay Inglés">
+   <div class="p-demo-top">
+    <div class="p-demo-tabs">
+     <button type="button" class="p-dbtn p-etab on" data-e="learn"><span>📚</span> Aprende</button>
+     <button type="button" class="p-dbtn p-etab" data-e="quiz"><span>🎧</span> Adivina</button>
+     <button type="button" class="p-dbtn p-etab" data-e="phrase"><span>💬</span> Frases</button>
+    </div>
+    <div class="p-dpill" id="eStars">⭐ <b>0</b> stars</div>
+   </div>
+   <div class="p-dino-row">
+    <svg class="p-edino" viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="112" rx="30" ry="4" fill="#12304A" opacity=".12"/><g class="p-edino-b"><path d="M30 92 C14 94 8 82 10 72 C18 82 26 80 34 78 Z" fill="#0B7A6E"/><path d="M44 20 L50 9 L56 19 Z M58 15 L65 4 L71 15 Z M72 20 L79 10 L84 21 Z" fill="#FFC93C"/><path d="M26 64 C24 34 40 18 60 18 C82 18 96 34 94 62 C92 92 78 106 60 106 C42 106 28 92 26 64 Z" fill="#20B49B" stroke="#0B7A6E" stroke-width="3"/><ellipse cx="60" cy="80" rx="20" ry="18" fill="#BFF3E6"/><circle cx="46" cy="42" r="8" fill="#fff"/><circle cx="74" cy="42" r="8" fill="#fff"/><circle cx="48" cy="43" r="4.5" fill="#12304A"/><circle cx="76" cy="43" r="4.5" fill="#12304A"/><ellipse cx="36" cy="55" rx="5" ry="3" fill="#FF7A66" opacity=".55"/><ellipse cx="88" cy="55" rx="5" ry="3" fill="#FF7A66" opacity=".55"/><path d="M48 60 q12 14 24 0 z" fill="#12304A"/><path d="M53 66 q7 5 14 0 q-7 -3 -14 0z" fill="#FF7A66"/></g></svg>
+    <div class="p-dbubble p-ebubble"><b>🦖 Dino</b><p id="eEn">Hi! Let's learn English together!</p><p id="eEs" class="es">¡Hola! ¡Aprendamos inglés juntos!</p></div>
+   </div>
+   <div class="p-dstage" id="eStage"></div>
+   <div class="p-demo-foot">
+    <p>👀 Esto es solo una muestra. <b>LumiPlay Inglés completo</b> trae 15 temas, ABC con fonética, cuerpo, frases, pintar, memorama, ruleta, asociación, completar la letra, Aliméntame y panel de progreso.</p>
+    <a class="btn" href="idiomas.html">Conocer LumiPlay Inglés →</a>
+    <small class="p-demo-save">💾 El avance de esta demo se guarda solo en este dispositivo. <button type="button" class="p-linkbtn" data-a="reset">Reiniciar demo</button></small>
+   </div>
+  </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sec who" id="nat-y-dino">
+ <div class="w">
+  <div class="wgrid">
+   <div class="duo2"><img src="assets/portal/personajes.jpg" alt="Nat con binoculares y Dino sonriendo en el bosque" width="762" height="902" loading="lazy"><p class="a">¡Hola! Soy <b>Nat</b> 👋</p><p class="b">Y yo soy <b>Dino</b> 🦖 ¡Aprendamos jugando!</p></div>
+   <div><h2>Conoce a Nat y Dino</h2><p class="lead">Exploran el bosque, el desierto y la Patagonia, y acompañan cada juego del portal.</p>
+    <div class="bios"><p><b>Nat</b>Es un niño de 4 años, alegre y muy expresivo: se sorprende, juega y a veces se enoja, como todos. Con él se aprende a nombrar lo que sentimos.</p><p><b>Dino</b>Curioso, sonriente y siempre con su mochila lista. Celebra cada intento y da pistas cuando algo cuesta.</p></div>
+    <a class="btn" href="#demos">Ir a la zona de juegos</a></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="familias">
+ <div class="w"><h2>Para la casa y para el aula</h2><p class="lead">Sesiones cortas de 10 a 15 minutos, con un adulto que acompaña.</p>
+  <div class="fam"><article><h3>Familias homeschool</h3><p>Elige una categoría por día y suma pequeñas sesiones a la rutina: escuchar, conversar, leer en voz alta y reforzar con actividades impresas.</p></article><article><h3>Educadoras y parvularias</h3><p>Usa las actividades como apoyo para trabajar conciencia silábica, vocabulario, primeros números, emociones y entorno natural de Chile.</p></article></div></div>
+</section>
+
+<section class="sec price-sec" id="planes" hidden>
+ <div class="w"><h2 style="text-align:center">Una suscripción, todas las categorías</h2>
+  <div class="pl">
+   <article class="pln "><h3>Plan 6 meses</h3><div class="val">$10.990 <small>CLP / 6 meses</small></div><p>Para comenzar una aventura de aprendizaje.</p><ul><li>Acceso por 6 meses con tu cuenta</li><li>Acceso abierto a todos los materiales del portal web</li><li>Material didáctico: LumiPlay Aprende a leer y cuaderno Leo Feliz</li><li>Las aventuras de Nat y Dino: 4 cuentos ilustrados con actividades</li><li>Aprende idiomas: LumiPlay Inglés inicial</li><li>Recursos de apoyo para adultos</li><li>Pago único, sin renovación automática</li></ul><button class="btn " onclick="openModal('semestral')">Elegir 6 meses</button></article>
+   <article class="pln f"><span class="tag">Mejor valor</span><h3>Plan anual</h3><div class="val">$20.000 <small>CLP / año</small></div><p>Un año completo para aprender a su propio ritmo.</p><ul><li>Acceso por 12 meses con tu cuenta</li><li>Acceso abierto a todos los materiales del portal web</li><li>Material didáctico: LumiPlay Aprende a leer y cuaderno Leo Feliz</li><li>Las aventuras de Nat y Dino: 4 cuentos ilustrados con actividades</li><li>Aprende idiomas: LumiPlay Inglés inicial</li><li><b>Entrega de material interactivo 100% offline</b></li><li>Recursos de apoyo para adultos</li><li>Pago único, sin renovación automática</li></ul><button class="btn sun" onclick="openModal('anual')">Elegir plan anual</button></article>
+  </div>
+  <div class="pays"><span>🔒 Paga de forma segura con</span><b>Flow</b><b>Mercado Pago</b></div>
+  <p class="fine">Pago único por el período elegido, en pesos chilenos. Tu acceso se activa apenas se confirma el pago y vence al cumplirse el plazo del plan. Si renuevas antes del vencimiento, el nuevo período se suma al tiempo que te queda. En tu cuenta verás la fecha de vencimiento y un aviso cuando falten 15 días.</p>
+ </div>
+</section>
+
+<section class="sec" id="preguntas">
+ <div class="w"><h2 style="text-align:center">Preguntas frecuentes</h2><div class="qa">
+   <details hidden><summary>¿Qué categorías incluye la suscripción?</summary><p>Todas las del portal. <b>Material didáctico</b> trae lectoescritura con LumiPlay Aprende a leer y el cuaderno Leo Feliz; <b>Las aventuras de Nat y Dino</b> reúne cuatro cuentos ilustrados con actividades para imprimir; y <b>Aprende idiomas</b> incluye LumiPlay Inglés inicial. El material matemático y <b>Alimentación saludable</b> están en preparación: aquí puedes probar un avance de cada uno.</p></details>
+   <details><summary>¿Dónde se guardan las estrellitas y medallas?</summary><p>Solo en el navegador de este dispositivo. No se envían a ninguna cuenta. Con el botón <b>Restaurar</b> de la zona de juegos se borran las estrellas, las medallas y los dibujos, y se puede empezar de nuevo.</p></details>
+   <details><summary>¿Para qué edad son los materiales?</summary><p>Para niñas y niños de <b>4 a 7 años</b>, con un adulto que acompañe las sesiones.</p></details>
+   <details hidden><summary>¿Cómo accedo a los materiales después de pagar?</summary><p>Al elegir un plan creas tu cuenta con tu correo y una contraseña. Cuando el pago se confirma, el acceso queda activo de inmediato: entra en <a href="cuenta.html">Mi cuenta</a> y abre tus materiales, ordenados por categoría.</p></details>
+   <details hidden><summary>¿Qué medios de pago aceptan?</summary><p>Puedes pagar con <b>Flow</b> (Webpay, tarjetas de crédito y débito, transferencia) o con <b>Mercado Pago</b> (tarjetas y saldo en tu cuenta Mercado Pago). Los datos de pago se ingresan en la plataforma de cada proveedor; Planeta Dino no almacena datos de tarjetas.</p></details>
+   <details hidden><summary>¿Qué pasa cuando vence mi suscripción?</summary><p>El plan no se renueva solo ni se te cobrará de nuevo. Al llegar la fecha de vencimiento, el acceso a los materiales se pausa; tu cuenta sigue existiendo y puedes renovar cuando quieras. Si renuevas antes de que venza, no pierdes días: el nuevo período se suma al actual.</p></details>
+   <details hidden><summary>¿Qué es el material interactivo 100% offline?</summary><p>Son copias de LumiPlay Aprende a leer y LumiPlay Inglés inicial que descargas y abres en el navegador de tu computador, sin internet. El progreso se guarda en ese equipo. Se entrega exclusivamente con el <b>plan anual</b>.</p></details>
+   <details><summary>¿En qué dispositivos funciona?</summary><p>En el navegador de computadores, tablets y celulares. En pantallas táctiles se juega con el dedo; en el computador, con el mouse.</p></details></div></div>
+</section>
+<section class="sec bye"><div class="w"><h2>¡Nat y Dino te están esperando!</h2><a class="btn" href="#demos">Jugar ahora</a></div></section>
+</main>
+<footer class="foot2"><div class="w"><a class="logo" href="#inicio"><i>🦕</i><span>Planeta <em>Dino</em></span></a><small>Material didáctico infantil · Aprender jugando.<br>© <span id="year"></span> Planeta Dino. Todos los derechos reservados.</small></div></footer>
+
+<dialog class="dlg" id="reader" aria-labelledby="rTitle"><div class="rhead"><h3 id="rTitle"></h3><button class="x" id="rClose" aria-label="Cerrar cuento">×</button></div><div class="scene" id="rBody"></div><div class="rnav"><button class="btn secondary" id="rPrev">← Anterior</button><b id="rCount"></b><button class="btn" id="rNext">Siguiente →</button></div></dialog>
+<dialog class="dlg small" id="resetDlg"><form method="dialog"><h3>¿Empezar de nuevo?</h3><p>Se borrarán las estrellas, las medallas y los dibujos guardados en este navegador.</p><div class="acts"><button type="button" class="btn secondary" id="resetNo">No, seguir jugando</button><button type="button" class="btn" id="resetYes">Sí, restaurar</button></div></form></dialog>
+<dialog class="dlg small" id="aviso"><form method="dialog"><h3>La compra no está disponible aquí</h3><p>Los planes se contratan en www.planetadino.cl.</p><div class="acts"><button class="btn">Entendido</button></div></form></dialog>
+
+<div class="modal" id="leadModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="if(event.target===this)closeModal()">
+ <div class="modal-box"><button class="close" aria-label="Cerrar" onclick="closeModal()">×</button><h3 id="modalTitle">¡Qué buena aventura!</h3>
+  <div class="summary" id="planSummary">Plan <span></span></div>
+  <!-- Paso 1: crear cuenta o ingresar -->
+  <div id="stepAuth"><p>Crea tu cuenta para guardar tu suscripción y acceder a los materiales desde cualquier dispositivo.</p><div id="authBox"></div></div>
+  <!-- Paso 2: elegir medio de pago -->
+  <div id="stepPay" hidden>
+   <p id="payHello">Elige cómo quieres pagar:</p>
+   <div class="providers">
+    <label class="provider" data-provider="flow"><input type="radio" name="provider" value="flow" checked><div><b>Flow</b><small>Webpay, tarjetas de crédito y débito, transferencia</small></div></label>
+    <label class="provider" data-provider="mercadopago"><input type="radio" name="provider" value="mercadopago"><div><b>Mercado Pago</b><small>Tarjetas, saldo en cuenta Mercado Pago</small></div></label>
+   </div>
+   <button class="btn" id="payBtn" type="button" style="width:100%">Ir a pagar</button>
+   <div class="form-error" id="payError" role="alert"></div>
+   <p class="secure">🔒 Serás redirigido a la plataforma de pago. Al confirmarse, tu acceso se activa automáticamente.</p>
+  </div>
+ </div>
+</div>
+
+<script src="js/app.js"></script>
+<script src="js/colorear-tita.js"></script>
+<script src="js/portal.js?v=2"></script>
+<script src="js/demos-lumiplay.js"></script>
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+const PLANES={semestral:{name:'Plan 6 meses',amount:10990},anual:{name:'Plan anual',amount:20000}};
+let selectedPlan=null, session=null, providers={flow:true,mercadopago:true};
+
+async function refreshSession(){
+  try{ session=(await Dino.me()).user; }catch(e){ session=null; }
+  const link=document.getElementById('accountLink');
+  link.textContent=session?'Mi cuenta':'Ingresar';
+  return session;
+}
+async function loadProviders(){
+  try{ providers=(await Dino.api('/api/planes')).providers; }catch(e){}
+  document.querySelectorAll('.provider').forEach(el=>{
+    const ok=providers[el.dataset.provider]; el.classList.toggle('disabled',!ok);
+    const input=el.querySelector('input'); input.disabled=!ok;
+    if(!ok&&input.checked){const other=document.querySelector('.provider input:not(:disabled)'); if(other) other.checked=true;}
+  });
+}
+function showStep(){
+  document.getElementById('stepAuth').hidden=!!session;
+  document.getElementById('stepPay').hidden=!session;
+  if(session) document.getElementById('payHello').textContent=`Hola, ${session.name}. Elige cómo quieres pagar:`;
+}
+async function openModal(planId){
+  if(!window.Dino){document.getElementById('aviso').showModal();return}
+  selectedPlan=planId;
+  const p=PLANES[planId];
+  document.querySelector('#planSummary').firstChild.textContent=p.name+' ';
+  document.querySelector('#planSummary span').textContent=Dino.clp(p.amount)+' CLP';
+  document.getElementById('payError').textContent='';
+  document.getElementById('leadModal').classList.add('open');
+  await refreshSession(); showStep();
+}
+function closeModal(){document.getElementById('leadModal').classList.remove('open')}
+
+if(window.Dino){
+document.getElementById('authBox').innerHTML=Dino.authFormHTML('m');
+Dino.bindAuthForm(document.getElementById('authBox'), async()=>{ await refreshSession(); showStep(); });
+}
+
+document.getElementById('payBtn').addEventListener('click', async()=>{
+  const btn=document.getElementById('payBtn'), err=document.getElementById('payError');
+  const provider=document.querySelector('input[name=provider]:checked')?.value;
+  if(!provider){ err.textContent='No hay medios de pago disponibles en este momento.'; return; }
+  btn.disabled=true; btn.textContent='Conectando con '+Dino.PROVIDERS[provider].name+'…'; err.textContent='';
+  try{ await Dino.checkout(selectedPlan, provider); }
+  catch(e){ err.textContent=e.message; btn.disabled=false; btn.textContent='Ir a pagar'; }
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+if(window.Dino){ refreshSession(); loadProviders(); }
+</script>
+</body></html>
